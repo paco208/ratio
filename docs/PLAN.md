@@ -22,6 +22,10 @@ Status: ✅ odločeno · ❓ odprto (vprašaj Jakoba, preden začneš fazo, ki j
 | 9 | Kaj naredi aplikacija, če je `arhiv.json` prazen ali pokvarjen | ✅ manjkajoča datoteka = prazen arhiv; prazna, pokvarjena ali novejša verzija formata = napaka, datoteke ne spreminja, dokler je uporabnik ne obnovi iz kopije | 1 |
 | 10 | Koliko varnostnih kopij hrani | ✅ zadnjih 30, starejše izbriše | 1 |
 | 11 | Zapis v `napake.log` | ✅ ena vrstica na napako, polja ločena s tabulatorjem: čas (`yyyy-MM-ddTHH:mm:ss`), datoteka, vrstica (prazno, če ni znana), razlog | 1 |
+| 12 | Posli, ki niso delnice ali ETF | ✅ uvozi samo `STK`; menjave valut (`CASH`) tiho preskoči, ostale vrste (opcije, terminske, obveznice) preskoči in zapiše v dnevnik kot nepodprte | 2 |
+| 13 | Vrste denarnih transakcij | ✅ Dividends → dividenda, Payment In Lieu Of Dividends → ločena vrsta (davčna obravnava se odloči pri poročilih), Withholding Tax → tuji davek, Broker/Bond Interest Received → obresti; ostalo (pologi, provizije, plačane obresti) tiho preskoči | 2 |
+| 14 | Isti `tradeID` z drugačnimi podatki v novem izpisku | ✅ obdrži obstoječi zapis v arhivu, razliko zapiše v dnevnik | 2 |
+| 15 | Zahteve za Flex poizvedbo | ✅ datumi `yyyyMMdd` (privzeto) ali `yyyy-MM-dd`, obvezna sekcija Account Information (osnovna valuta); provizija v EUR pri poslu v tuji valuti se preračuna s `fxRateToBase` | 2 |
 
 ## Arhitektura
 
