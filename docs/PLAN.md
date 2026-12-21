@@ -19,6 +19,9 @@ Status: ✅ odločeno · ❓ odprto (vprašaj Jakoba, preden začneš fazo, ki j
 | 6 | Delitve delnic in korporacijski dogodki v prvi verziji ali kasneje | ✅ kasneje (faza 9); do takrat Ratio delitev zazna, jo zapiše v dnevnik in za ta instrument ne računa lotov | 4 |
 | 7 | Videz: klasični XML layouti z Material komponentami ali kaj drugega | ✅ XML layouti + Material Components, vse v Javi (brez Kotlina in Compose) | 6 |
 | 8 | Jezik vmesnika in commitov | ✅ vmesnik (strings.xml) in sporočila commitov slovensko; imena in komentarji v kodi angleško | 0 |
+| 9 | Kaj naredi aplikacija, če je `arhiv.json` prazen ali pokvarjen | ✅ manjkajoča datoteka = prazen arhiv; prazna, pokvarjena ali novejša verzija formata = napaka, datoteke ne spreminja, dokler je uporabnik ne obnovi iz kopije | 1 |
+| 10 | Koliko varnostnih kopij hrani | ✅ zadnjih 30, starejše izbriše | 1 |
+| 11 | Zapis v `napake.log` | ✅ ena vrstica na napako, polja ločena s tabulatorjem: čas (`yyyy-MM-ddTHH:mm:ss`), datoteka, vrstica (prazno, če ni znana), razlog | 1 |
 
 ## Arhitektura
 

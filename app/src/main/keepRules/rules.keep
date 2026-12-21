@@ -10,3 +10,8 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+# Gson reads and writes the archive model by reflection: keep field names and the no-arg constructors.
+-keep class io.github.paco208.ratio.model.** {
+    <fields>;
+    <init>();
+}
