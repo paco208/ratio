@@ -1,4 +1,6 @@
-package io.github.paco208.ratio;
+package io.github.paco208.ratio.ui;
+
+import io.github.paco208.ratio.R;
 
 import android.os.Bundle;
 
