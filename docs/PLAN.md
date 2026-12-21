@@ -31,6 +31,15 @@ Status: ✅ odločeno · ❓ odprto (vprašaj Jakoba, preden začneš fazo, ki j
 | 18 | Prodaja brez kritja (več, kot je v lotih) | ✅ instrument je blokiran s sporočilom o težavi, loti zanj se ne prikažejo; drugi instrumenti se računajo normalno | 4 |
 | 19 | Flex CSV: imena stolpcev in sekcije | ✅ stolpci se ujemajo z imeni XML atributov ne glede na velike črke in ločila (CurrencyPrimary = currency, AssetClass = assetCategory); sekcije po kodi (ACCT, SECU, TRNT, CTRN, CORP) ali po imenu v vrstici BOS; Activity Statement CSV se zavrne s pojasnilom. Kode preveri na pravem izvozu | 3 |
 | 20 | Oblika poročil | ✅ letno poročilo je ena CSV datoteka `porocila/porocilo_{leto}.csv` za Excel v slovenskih nastavitvah (UTF-8 z BOM, ločilo `;`, decimalna vejica, datumi ISO), s sekcijami Opozorila, Posli, Zaprti loti, Dividende/obresti/tuji davek; zneski v EUR zaokroženi na cent (HALF_UP), vsote so vsote zaokroženih vrstic. HTML `porocila/odprti_loti_{datum}.html` razvrsti lote po dnevih do nižje stopnje | 5 |
+| 21 | Videz glavnega zaslona | ✅ štirje veliki gumbi (Uvozi izpisek, Pozicije, Poročila, Varnostne kopije) in opozorilo z gumbom za izvoz ZIP; vsak gumb odpre svoj zaslon; Material 3, svetli/temni način po sistemu | 6 |
+
+## Stanje (21. 12. 2026)
+
+- Faze 0–5 so narejene in na `main` (108 testov jedra je zelenih).
+- Faza 6 (vmesnik) je začeta na veji `claude/project-thread-scrnj1` (WIP commit): `RatioApp`, delo v ozadju (`Background`),
+  branje in pisanje prek SAF (`Documents`), `MainActivity` premaknjen v paket `ui`, nizi v `strings.xml` in postavitve
+  zaslonov. Manjkajo še aktivnosti (glavni zaslon z uvozom, Pozicije, Poročila, Varnostne kopije), RecyclerView odvisnost,
+  preizkus v emulatorju. Nadaljuj tam: najprej `git switch claude/project-thread-scrnj1`, nato preveri `./gradlew assembleDebug`.
 
 ## Arhitektura
 
