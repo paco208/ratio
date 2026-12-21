@@ -1,3 +1,73 @@
 <resources>
     <string name="app_name">Ratio</string>
+
+    <!-- Main screen -->
+    <string name="main_import">Uvozi izpisek</string>
+    <string name="main_positions">Pozicije</string>
+    <string name="main_reports">Poročila</string>
+    <string name="main_backups">Varnostne kopije</string>
+    <string name="main_warning">Arhiv je shranjen samo v tej aplikaciji. Če aplikacijo odstraniš, se arhiv izbriše, zato redno izvozi ZIP kopijo.</string>
+    <string name="main_export_zip">Izvozi ZIP</string>
+    <string name="main_summary">V arhivu: %1$d poslov, %2$d denarnih transakcij, %3$d uvoženih izpiskov.</string>
+    <string name="main_summary_empty">Arhiv je prazen. Uvozi Flex Query izpisek (XML ali CSV) iz IBKR.</string>
+    <string name="menu_error_log">Dnevnik napak</string>
+
+    <!-- Import -->
+    <string name="import_title">Uvoz: %1$s</string>
+    <string name="import_done">Dodanih poslov: %1$d (že v arhivu: %2$d)\nDodanih denarnih transakcij: %3$d (že v arhivu: %4$d)\nPreskočenih vrstic: %5$d</string>
+    <string name="import_errors">Napak: %1$d. Podrobnosti so v dnevniku napak.</string>
+    <string name="import_already">Ta izpisek je že uvožen, zato se ni nič spremenilo.</string>
+    <string name="import_failed">Izpiska ni bilo mogoče uvoziti:\n%1$s</string>
+
+    <!-- Errors -->
+    <string name="error_archive_corrupted">Arhiv je poškodovan in ga ni mogoče prebrati. Datoteke nisem spreminjal. Obnovi ga iz varnostne kopije.</string>
+    <string name="error_file">Napaka pri delu z datoteko: %1$s</string>
+    <string name="open_backups">Odpri kopije</string>
+    <string name="ok">V redu</string>
+    <string name="cancel">Prekliči</string>
+    <string name="error_log_empty">Dnevnik napak je prazen.</string>
+    <string name="working">Delam …</string>
+
+    <!-- Positions -->
+    <string name="positions_empty">Ni odprtih lotov.</string>
+    <string name="positions_blocked">Za te instrumente loti niso izračunani:</string>
+    <string name="lot_title">%1$s · %2$s kos.</string>
+    <string name="lot_bought">Nakup %1$s · nabavna vrednost %2$s</string>
+    <string name="lot_next">%1$s %% zdaj, %2$s %% od %3$s</string>
+    <string name="lot_lowest">%1$s %% (najnižja stopnja)</string>
+    <string name="lot_days_held">imetništvo: %1$s</string>
+
+    <!-- Reports -->
+    <string name="reports_year">Leto</string>
+    <string name="reports_yearly">Letno poročilo (CSV)</string>
+    <string name="reports_yearly_info">Posli, zaprti loti z dobičkom v EUR, dividende, obresti in tuji davek za izbrano leto.</string>
+    <string name="reports_open_lots">Odprti loti (HTML)</string>
+    <string name="reports_open_lots_info">Odprti loti na današnji dan in koliko dni manjka do nižje davčne stopnje.</string>
+    <string name="reports_no_years">V arhivu še ni poslov.</string>
+    <string name="reports_saved">Poročilo je shranjeno.</string>
+    <string name="reports_note">Davčni izračuni so pripomoček, preveri jih glede na navodila FURS.</string>
+
+    <!-- Backups -->
+    <string name="backups_export_info">ZIP vsebuje arhiv, kopije izpiskov, varnostne kopije, poročila in dnevnik napak.</string>
+    <string name="backups_list">Varnostne kopije arhiva (dotakni se za obnovitev)</string>
+    <string name="backups_empty">Varnostnih kopij še ni. Nastanejo samodejno pred vsakim zapisom v arhiv.</string>
+    <string name="backups_restore_title">Obnovim arhiv?</string>
+    <string name="backups_restore_message">Arhiv bo zamenjan s kopijo z dne %1$s. Trenutni arhiv se prej shrani kot nova varnostna kopija.</string>
+    <string name="backups_restore">Obnovi</string>
+    <string name="backups_restored">Arhiv je obnovljen.</string>
+    <string name="backups_restore_failed">Te kopije ni mogoče prebrati, zato arhiva nisem spremenil.</string>
+    <string name="zip_saved">ZIP je shranjen (%1$d datotek).</string>
+
+    <plurals name="days">
+        <item quantity="one">%d dan</item>
+        <item quantity="two">%d dneva</item>
+        <item quantity="few">%d dnevi</item>
+        <item quantity="other">%d dni</item>
+    </plurals>
+    <plurals name="in_days">
+        <item quantity="one">čez %d dan</item>
+        <item quantity="two">čez %d dneva</item>
+        <item quantity="few">čez %d dni</item>
+        <item quantity="other">čez %d dni</item>
+    </plurals>
 </resources>
