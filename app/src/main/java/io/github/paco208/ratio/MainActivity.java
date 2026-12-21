@@ -1,4 +1,4 @@
-package com.example.ratio;
+package io.github.paco208.ratio;
 
 import android.os.Bundle;
 

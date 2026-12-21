@@ -1,0 +1,38 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,BrokerName,Interactive Brokers Ireland Limited
+Statement,Data,Title,Activity Statement
+Statement,Data,Period,"January 1, 2024 - December 31, 2024"
+Statement,Data,WhenGenerated,"2025-01-03, 09:15:00 EST"
+Account Information,Header,Field Name,Field Value
+Account Information,Data,Name,Test Uporabnik
+Account Information,Data,Account,U0000001
+Account Information,Data,Account Type,Individual
+Account Information,Data,Base Currency,EUR
+Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Quantity,T. Price,C. Price,Proceeds,Comm/Fee,Basis,Realized P/L,MTM P/L,Code
+Trades,Data,Order,Stocks,EUR,VWCE,"2024-02-01, 10:02:45",20,110,118.2,-2200,-1.25,2201.25,0,164,O
+Trades,SubTotal,,Stocks,EUR,VWCE,,20,,,-2200,-1.25,2201.25,0,164,
+Trades,Total,,Stocks,EUR,,,,,,-2200,-1.25,2201.25,0,164,
+Trades,Data,Order,Stocks,USD,AAPL,"2024-01-15, 15:30:12",10,180,182.3,-1800,-1,1801,0,23,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-03-04, 10:00:00",5,185,184.9,-925,-1,926,0,-0.5,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-03-04, 14:00:00",3,185.5,184.9,-556.5,-1,557.5,0,-1.8,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-08-20, 15:45:00",-12,210,209.7,2520,-1.02,-2181.84,337.14,3.6,C;P
+Trades,SubTotal,,Stocks,USD,AAPL,,6,,,238.5,-4.02,1102.66,337.14,24.3,
+Trades,Data,Order,Stocks,USD,MSFT,"2024-05-10, 16:21:30",4,400,401.1,-1600,-1,1601,0,4.4,O
+Trades,SubTotal,,Stocks,USD,MSFT,,4,,,-1600,-1,1601,0,4.4,
+Trades,Total,,Stocks,USD,,,,,,-1361.5,-5.02,2703.66,337.14,28.7,
+Financial Instrument Information,Header,Asset Category,Symbol,Description,Conid,Security ID,Listing Exch,Multiplier,Type,Code
+Financial Instrument Information,Data,Stocks,AAPL,APPLE INC,265598,US0378331005,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,MSFT,MICROSOFT CORP,272093,US5949181045,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,VWCE,"VANGUARD FTSE ALL-WORLD UCITS ETF, ACC",380119451,IE00BK5BQT80,IBIS2,1,ETF,
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2024-05-16,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),4.5
+Dividends,Data,USD,2024-06-13,MSFT(US5949181045) Cash Dividend USD 0.75 per Share (Ordinary Dividend),3
+Dividends,Data,Total,,,7.5
+Dividends,Data,Total in EUR,,,6.9465
+Withholding Tax,Header,Currency,Date,Description,Amount,Code
+Withholding Tax,Data,USD,2024-05-16,AAPL(US0378331005) Cash Dividend USD 0.25 per Share - US Tax,-0.68,
+Withholding Tax,Data,USD,2024-06-13,MSFT(US5949181045) Cash Dividend USD 0.75 per Share - US Tax,-0.45,
+Withholding Tax,Data,Total,,,-1.13,
+Interest,Header,Currency,Date,Description,Amount
+Interest,Data,EUR,2024-12-03,EUR Credit Interest for Nov-2024,1.12
+Interest,Data,Total,,,1.12

@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.ratio"
+    namespace = "io.github.paco208.ratio"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.ratio"
+        applicationId = "io.github.paco208.ratio"
         minSdk = 29
         targetSdk = 37
         versionCode = 1
@@ -37,6 +37,7 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation(libs.gson)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional IBKR Flex Query statement for tests. Overlaps flex_2024.xml (Jul-Dec 2024):
+     trade 900000106 and cash transactions after July 2024 are duplicates. -->
+<FlexQueryResponse queryName="Ratio" type="AF">
+<FlexStatements count="1">
+<FlexStatement accountId="U0000001" fromDate="20240701" toDate="20250630" period="Custom" whenGenerated="20250702;180000">
+<AccountInformation accountId="U0000001" currency="EUR" name="Test Uporabnik" accountType="Individual" />
+<SecuritiesInfo>
+<SecurityInfo assetCategory="STK" symbol="AAPL" description="APPLE INC" conid="265598" securityID="US0378331005" securityIDType="ISIN" isin="US0378331005" listingExchange="NASDAQ" currency="USD" multiplier="1" />
+<SecurityInfo assetCategory="STK" symbol="MSFT" description="MICROSOFT CORP" conid="272093" securityID="US5949181045" securityIDType="ISIN" isin="US5949181045" listingExchange="NASDAQ" currency="USD" multiplier="1" />
+<SecurityInfo assetCategory="STK" symbol="VWCE" description="VANGUARD FTSE ALL-WORLD UCITS ETF, ACC" conid="380119451" securityID="IE00BK5BQT80" securityIDType="ISIN" isin="IE00BK5BQT80" listingExchange="IBIS2" currency="EUR" multiplier="1" />
+</SecuritiesInfo>
+<Trades>
+<Trade accountId="U0000001" currency="USD" fxRateToBase="0.9020" assetCategory="STK" symbol="AAPL" description="APPLE INC" conid="265598" isin="US0378331005" tradeID="900000106" transactionID="910000106" tradeDate="20240820" dateTime="20240820;154500" quantity="-12" tradePrice="210.00" proceeds="2520" ibCommission="-1.02" ibCommissionCurrency="USD" netCash="2518.98" buySell="SELL" transactionType="ExchTrade" levelOfDetail="EXECUTION" />
+<Trade accountId="U0000001" currency="EUR" fxRateToBase="1" assetCategory="STK" symbol="VWCE" description="VANGUARD FTSE ALL-WORLD UCITS ETF, ACC" conid="380119451" isin="IE00BK5BQT80" tradeID="900000201" transactionID="910000201" tradeDate="20250110" dateTime="20250110;093015" quantity="10" tradePrice="125.40" proceeds="-1254" ibCommission="-1.25" ibCommissionCurrency="EUR" netCash="-1255.25" buySell="BUY" transactionType="ExchTrade" levelOfDetail="EXECUTION" />
+<Trade accountId="U0000001" currency="USD" fxRateToBase="0.9610" assetCategory="STK" symbol="MSFT" description="MICROSOFT CORP" conid="272093" isin="US5949181045" tradeID="900000202" transactionID="910000202" tradeDate="20250303" dateTime="20250303;201005" quantity="-4" tradePrice="430.00" proceeds="1720" ibCommission="-1.01" ibCommissionCurrency="USD" netCash="1718.99" buySell="SELL" transactionType="ExchTrade" levelOfDetail="EXECUTION" />
+</Trades>
+<CashTransactions>
+<CashTransaction accountId="U0000001" currency="USD" fxRateToBase="0.8990" assetCategory="STK" symbol="AAPL" description="AAPL(US0378331005) CASH DIVIDEND USD 0.25 PER SHARE (Ordinary Dividend)" conid="265598" isin="US0378331005" dateTime="20241114" settleDate="20241114" amount="1.50" type="Dividends" transactionID="920000201" reportDate="20241114" />
+<CashTransaction accountId="U0000001" currency="USD" fxRateToBase="0.8990" assetCategory="STK" symbol="AAPL" description="AAPL(US0378331005) CASH DIVIDEND USD 0.25 PER SHARE - US TAX" conid="265598" isin="US0378331005" dateTime="20241114" settleDate="20241114" amount="-0.23" type="Withholding Tax" transactionID="920000202" reportDate="20241114" />
+<CashTransaction accountId="U0000001" currency="EUR" fxRateToBase="1" assetCategory="" symbol="" description="EUR CREDIT INT FOR NOV-2024" conid="" isin="" dateTime="20241203" settleDate="20241203" amount="1.12" type="Broker Interest Received" transactionID="920000105" reportDate="20241203" />
+</CashTransactions>
+</FlexStatement>
+</FlexStatements>
+</FlexQueryResponse>
