@@ -15,12 +15,16 @@ public final class Lot {
     private final BigDecimal remainingQuantity;
     /** Cost of the whole original quantity in EUR, commission included. */
     private final BigDecimal costEur;
+    /** Part of {@link #costEur} that belongs to the remaining quantity. */
+    private final BigDecimal remainingCostEur;
 
-    public Lot(Trade buyTrade, BigDecimal originalQuantity, BigDecimal remainingQuantity, BigDecimal costEur) {
+    public Lot(Trade buyTrade, BigDecimal originalQuantity, BigDecimal remainingQuantity, BigDecimal costEur,
+               BigDecimal remainingCostEur) {
         this.buyTrade = Objects.requireNonNull(buyTrade, "buyTrade");
         this.originalQuantity = Objects.requireNonNull(originalQuantity, "originalQuantity");
         this.remainingQuantity = Objects.requireNonNull(remainingQuantity, "remainingQuantity");
         this.costEur = Objects.requireNonNull(costEur, "costEur");
+        this.remainingCostEur = Objects.requireNonNull(remainingCostEur, "remainingCostEur");
     }
 
     public Trade getBuyTrade() {
@@ -37,6 +41,10 @@ public final class Lot {
 
     public BigDecimal getCostEur() {
         return costEur;
+    }
+
+    public BigDecimal getRemainingCostEur() {
+        return remainingCostEur;
     }
 
     public LocalDate getBuyDate() {

@@ -12,7 +12,7 @@ Status: ✅ odločeno · ❓ odprto (vprašaj Jakoba, preden začneš fazo, ki j
 | # | Vprašanje | Odločitev | Potrebna v fazi |
 |---|-----------|-----------|-----------------|
 | 1 | Format glavnega arhiva | ✅ JSON (Gson) kot glavni arhiv, CSV samo za izvoz poročil | 1 |
-| 2 | Kateri IBKR format najprej: Flex Query XML ali Activity Statement CSV | ✅ najprej Flex Query XML, CSV v fazi 3 | 2 |
+| 2 | Kateri IBKR format najprej: Flex Query XML ali Activity Statement CSV | ✅ najprej Flex Query XML, CSV v fazi 3. CSV je **Flex Query v obliki CSV** (z oznakami sekcij), ne Activity Statement CSV, ker ta nima `tradeID` in `fxRateToBase` | 2, 3 |
 | 3 | Kje so datoteke: zasebna mapa aplikacije + uvoz/izvoz prek sistemskega izbirnika (SAF) ali mapa, ki jo izbere uporabnik | ✅ zasebna mapa aplikacije (java.io/java.nio); uvoz izpiskov prek SAF; gumb za izvoz celotne mape v ZIP | 1 |
 | 4 | Vir tečaja v EUR na dan posla (brez interneta) | ✅ najprej `fxRateToBase` iz izpiska (osnovna valuta računa mora biti EUR, sicer napaka v dnevnik); uvoz ECB tečajev kot nadgradnja v fazi 8 | 2 |
 | 5 | Ime paketa (zdaj `com.example.ratio`) | ✅ `io.github.paco208.ratio` (namespace in applicationId; preimenuj v fazi 0) | 0 |
@@ -26,6 +26,9 @@ Status: ✅ odločeno · ❓ odprto (vprašaj Jakoba, preden začneš fazo, ki j
 | 13 | Vrste denarnih transakcij | ✅ Dividends → dividenda, Payment In Lieu Of Dividends → ločena vrsta (davčna obravnava se odloči pri poročilih), Withholding Tax → tuji davek, Broker/Bond Interest Received → obresti; ostalo (pologi, provizije, plačane obresti) tiho preskoči | 2 |
 | 14 | Isti `tradeID` z drugačnimi podatki v novem izpisku | ✅ obdrži obstoječi zapis v arhivu, razliko zapiše v dnevnik | 2 |
 | 15 | Zahteve za Flex poizvedbo | ✅ datumi `yyyyMMdd` (privzeto) ali `yyyy-MM-dd`, obvezna sekcija Account Information (osnovna valuta); provizija v EUR pri poslu v tuji valuti se preračuna s `fxRateToBase` | 2 |
+| 16 | Meja davčnega razreda („po dopolnjenih 5 letih“) | ✅ nižja stopnja velja od dneva **po** obletnici nakupa (nakup 10. 3. 2020, prodaja 10. 3. 2025 = še 25 %, 11. 3. 2025 = 20 %); nakup 29. 2. ima obletnico 28. 2. Previdnejša razlaga; preveri pri FURS | 4 |
+| 17 | Zaznavanje delitev | ✅ Flex sekcija CorporateActions, vrsti `FS` in `RS`; delitev se shrani v arhiv, ob prvem uvozu zapiše v dnevnik, FIFO za ta instrument ne računa lotov | 4 |
+| 18 | Prodaja brez kritja (več, kot je v lotih) | ✅ instrument je blokiran s sporočilom o težavi, loti zanj se ne prikažejo; drugi instrumenti se računajo normalno | 4 |
 
 ## Arhitektura
 
@@ -84,7 +87,7 @@ Vsaka faza se konča z zelenimi testi in Jakobovim pregledom. Commit šele po po
 - Testi: veljaven izpisek, dvojni uvoz, prekrivajoča se izpiska, manjkajoče polje, napačen datum, prazna datoteka.
 
 ### Faza 3: Uvoz CSV
-- `IbkrCsvParser` za Activity Statement CSV (več sekcij v eni datoteki, narekovaji in vejice v poljih).
+- `IbkrCsvParser` za Flex Query CSV (odločitev 2: več sekcij v eni datoteki z oznakami BOS/HEADER/DATA/EOS, narekovaji in vejice v poljih).
 - Isti testi kot pri XML. Rezultat mora biti enak kot pri XML za iste posle.
 
 ### Faza 4: FIFO in čas imetništva

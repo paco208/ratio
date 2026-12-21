@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 import io.github.paco208.ratio.model.Archive;
+import io.github.paco208.ratio.model.CorporateAction;
 
 /** Outcome of merging one parsed statement into the archive. */
 public final class MergeResult {
@@ -14,15 +15,17 @@ public final class MergeResult {
     private final int duplicateTrades;
     private final int addedCashTransactions;
     private final int duplicateCashTransactions;
+    private final List<CorporateAction> addedCorporateActions;
     private final List<String> conflicts;
 
     MergeResult(Archive archive, int addedTrades, int duplicateTrades, int addedCashTransactions,
-                int duplicateCashTransactions, List<String> conflicts) {
+                int duplicateCashTransactions, List<CorporateAction> addedCorporateActions, List<String> conflicts) {
         this.archive = archive;
         this.addedTrades = addedTrades;
         this.duplicateTrades = duplicateTrades;
         this.addedCashTransactions = addedCashTransactions;
         this.duplicateCashTransactions = duplicateCashTransactions;
+        this.addedCorporateActions = Collections.unmodifiableList(new ArrayList<>(addedCorporateActions));
         this.conflicts = Collections.unmodifiableList(new ArrayList<>(conflicts));
     }
 
@@ -46,6 +49,11 @@ public final class MergeResult {
 
     public int getDuplicateCashTransactions() {
         return duplicateCashTransactions;
+    }
+
+    /** Stock splits that were not in the archive before. */
+    public List<CorporateAction> getAddedCorporateActions() {
+        return addedCorporateActions;
     }
 
     /** Records whose id was already in the archive with different data; the archived record was kept. */

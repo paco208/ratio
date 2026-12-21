@@ -15,6 +15,7 @@ public final class Archive {
     private List<Instrument> instruments;
     private List<Trade> trades;
     private List<CashTransaction> cashTransactions;
+    private List<CorporateAction> corporateActions;
     private List<ImportedStatement> statements;
 
     private Archive() {
@@ -24,15 +25,17 @@ public final class Archive {
     /** Creates an empty archive in the current format. */
     public static Archive empty() {
         return new Archive(CURRENT_FORMAT_VERSION, new ArrayList<>(), new ArrayList<>(), new ArrayList<>(),
-                new ArrayList<>());
+                new ArrayList<>(), new ArrayList<>());
     }
 
     public Archive(int formatVersion, List<Instrument> instruments, List<Trade> trades,
-                   List<CashTransaction> cashTransactions, List<ImportedStatement> statements) {
+                   List<CashTransaction> cashTransactions, List<CorporateAction> corporateActions,
+                   List<ImportedStatement> statements) {
         this.formatVersion = formatVersion;
         this.instruments = new ArrayList<>(instruments);
         this.trades = new ArrayList<>(trades);
         this.cashTransactions = new ArrayList<>(cashTransactions);
+        this.corporateActions = new ArrayList<>(corporateActions);
         this.statements = new ArrayList<>(statements);
     }
 
@@ -52,6 +55,10 @@ public final class Archive {
         return Collections.unmodifiableList(nonNull(cashTransactions));
     }
 
+    public List<CorporateAction> getCorporateActions() {
+        return Collections.unmodifiableList(nonNull(corporateActions));
+    }
+
     public List<ImportedStatement> getStatements() {
         return Collections.unmodifiableList(nonNull(statements));
     }
@@ -69,11 +76,13 @@ public final class Archive {
                 && getInstruments().equals(a.getInstruments())
                 && getTrades().equals(a.getTrades())
                 && getCashTransactions().equals(a.getCashTransactions())
+                && getCorporateActions().equals(a.getCorporateActions())
                 && getStatements().equals(a.getStatements());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(formatVersion, getInstruments(), getTrades(), getCashTransactions(), getStatements());
+        return Objects.hash(formatVersion, getInstruments(), getTrades(), getCashTransactions(), getCorporateActions(),
+                getStatements());
     }
 }

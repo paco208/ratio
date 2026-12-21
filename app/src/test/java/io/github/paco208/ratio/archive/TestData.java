@@ -9,6 +9,8 @@ import java.util.Collections;
 import io.github.paco208.ratio.model.Archive;
 import io.github.paco208.ratio.model.CashTransaction;
 import io.github.paco208.ratio.model.CashTransactionType;
+import io.github.paco208.ratio.model.CorporateAction;
+import io.github.paco208.ratio.model.CorporateActionType;
 import io.github.paco208.ratio.model.ImportedStatement;
 import io.github.paco208.ratio.model.Instrument;
 import io.github.paco208.ratio.model.Trade;
@@ -44,6 +46,8 @@ final class TestData {
                 LocalDate.of(2024, 1, 1), LocalDate.of(2024, 12, 31), LocalDateTime.of(2025, 1, 3, 9, 15, 0));
         return new Archive(Archive.CURRENT_FORMAT_VERSION, Arrays.asList(aapl, vwce),
                 Arrays.asList(buy, fractional, sell), Arrays.asList(dividend, interest),
+                Collections.singletonList(new CorporateAction("930000001", LocalDate.of(2024, 6, 10), "265598",
+                        CorporateActionType.SPLIT, "AAPL SPLIT 4 FOR 1")),
                 Collections.singletonList(statement));
     }
 }

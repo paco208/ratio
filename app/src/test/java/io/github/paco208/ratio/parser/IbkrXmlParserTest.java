@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 
 import io.github.paco208.ratio.model.CashTransaction;
 import io.github.paco208.ratio.model.CashTransactionType;
+import io.github.paco208.ratio.model.CorporateActionType;
 import io.github.paco208.ratio.model.Instrument;
 import io.github.paco208.ratio.model.Trade;
 
@@ -197,6 +198,34 @@ public class IbkrXmlParserTest {
 
         assertTrue(p.getCashTransactions().isEmpty());
         assertEquals("Manjka polje amount", p.getErrors().get(0).getReason());
+    }
+
+    @Test
+    public void splitsAreReadAndOtherCorporateActionsSkipped() throws Exception {
+        String actions = "<CorporateActions>\n"
+                + "<CorporateAction assetCategory=\"STK\" symbol=\"AAPL\" conid=\"265598\" type=\"FS\""
+                + " dateTime=\"20250610;202500\" transactionID=\"77\" description=\"AAPL SPLIT 4 FOR 1\" />\n"
+                + "<CorporateAction assetCategory=\"STK\" symbol=\"XYZ\" conid=\"5\" type=\"RS\""
+                + " reportDate=\"20250611\" actionID=\"88\" />\n"
+                + "<CorporateAction assetCategory=\"STK\" symbol=\"ABC\" conid=\"6\" type=\"TC\""
+                + " dateTime=\"20250612\" transactionID=\"99\" />\n"
+                + "<CorporateAction assetCategory=\"STK\" symbol=\"DEF\" conid=\"7\" type=\"FS\""
+                + " transactionID=\"100\" />\n"
+                + "</CorporateActions>\n";
+        byte[] xml = new String(statement("EUR", "", ""), StandardCharsets.UTF_8)
+                .replace("</FlexStatement>", actions + "</FlexStatement>").getBytes(StandardCharsets.UTF_8);
+
+        ParsedStatement p = parser.parse(xml);
+
+        assertEquals(2, p.getCorporateActions().size());
+        assertEquals(CorporateActionType.SPLIT, p.getCorporateActions().get(0).getType());
+        assertEquals(LocalDate.of(2025, 6, 10), p.getCorporateActions().get(0).getDate());
+        assertEquals("77", p.getCorporateActions().get(0).getIbActionId());
+        assertEquals(CorporateActionType.REVERSE_SPLIT, p.getCorporateActions().get(1).getType());
+        assertEquals("88", p.getCorporateActions().get(1).getIbActionId());
+        assertEquals(1, p.getSkippedRows());
+        assertEquals(1, p.getErrors().size());
+        assertEquals("Manjka polje dateTime", p.getErrors().get(0).getReason());
     }
 
     @Test

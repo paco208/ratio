@@ -24,12 +24,14 @@ import javax.xml.parsers.SAXParserFactory;
 
 import io.github.paco208.ratio.model.CashTransaction;
 import io.github.paco208.ratio.model.CashTransactionType;
+import io.github.paco208.ratio.model.CorporateAction;
+import io.github.paco208.ratio.model.CorporateActionType;
 import io.github.paco208.ratio.model.Instrument;
 import io.github.paco208.ratio.model.Trade;
 
 /**
  * Reads an IBKR Flex Query statement (XML) with the sections AccountInformation, SecuritiesInfo,
- * Trades and CashTransactions. SAX is used because it reports line numbers for napake.log and
+ * Trades, CashTransactions and CorporateActions. SAX is used because it reports line numbers for napake.log and
  * works the same on the JVM and on Android.
  *
  * <p>Rules:
@@ -115,6 +117,7 @@ public final class IbkrXmlParser {
         String baseCurrency;
         final List<Trade> trades = new ArrayList<>();
         final List<CashTransaction> cash = new ArrayList<>();
+        final List<CorporateAction> actions = new ArrayList<>();
         final List<RowError> errors = new ArrayList<>();
         final Map<String, Instrument> tradeInstruments = new LinkedHashMap<>();
 
@@ -138,6 +141,7 @@ public final class IbkrXmlParser {
         private final Map<String, Instrument> instruments = new LinkedHashMap<>();
         private final List<Trade> trades = new ArrayList<>();
         private final List<CashTransaction> cash = new ArrayList<>();
+        private final List<CorporateAction> actions = new ArrayList<>();
         private final List<RowError> errors = new ArrayList<>();
         private int skipped;
 
@@ -181,6 +185,11 @@ public final class IbkrXmlParser {
                         guarded(() -> readCash(attrs));
                     }
                     break;
+                case "CorporateAction":
+                    if ("CorporateActions".equals(parent) && current != null) {
+                        guarded(() -> readCorporateAction(attrs));
+                    }
+                    break;
                 default:
                     break;
             }
@@ -219,7 +228,7 @@ public final class IbkrXmlParser {
             errors.addAll(rows.errors);
             String account = rows.accountId == null ? "" : " " + rows.accountId;
             if (rows.baseCurrency == null) {
-                if (!rows.trades.isEmpty() || !rows.cash.isEmpty()) {
+                if (!rows.trades.isEmpty() || !rows.cash.isEmpty() || !rows.actions.isEmpty()) {
                     errors.add(new RowError(rows.line, "Osnovna valuta računa" + account
                             + " ni znana (v Flex poizvedbo dodaj sekcijo Account Information); posli niso uvoženi"));
                 }
@@ -232,6 +241,7 @@ public final class IbkrXmlParser {
             }
             trades.addAll(rows.trades);
             cash.addAll(rows.cash);
+            actions.addAll(rows.actions);
             for (Instrument i : rows.tradeInstruments.values()) {
                 if (!instruments.containsKey(i.getConid())) {
                     instruments.put(i.getConid(), i);
@@ -344,6 +354,40 @@ public final class IbkrXmlParser {
                     trimToNull(a.getValue("description"))));
         }
 
+        private void readCorporateAction(Attributes a) throws RowException {
+            String level = trimToNull(a.getValue("levelOfDetail"));
+            if (level != null && !"DETAIL".equals(level)) {
+                skipped++;
+                return;
+            }
+            String typeCode = required(a, "type");
+            CorporateActionType type;
+            if ("FS".equals(typeCode)) {
+                type = CorporateActionType.SPLIT;
+            } else if ("RS".equals(typeCode)) {
+                type = CorporateActionType.REVERSE_SPLIT;
+            } else {
+                skipped++;
+                return;
+            }
+            String id = firstPresent(a, "transactionID", "actionID");
+            if (id == null) {
+                throw new RowException("Manjka polje transactionID");
+            }
+            String conid = required(a, "conid");
+            String dateText = firstPresent(a, "dateTime", "reportDate");
+            if (dateText == null) {
+                throw new RowException("Manjka polje dateTime");
+            }
+            LocalDate date;
+            try {
+                date = IbkrValues.parseDateTime(dateText).toLocalDate();
+            } catch (IllegalArgumentException e) {
+                throw new RowException(capitalize(e.getMessage()));
+            }
+            current.actions.add(new CorporateAction(id, date, conid, type, trimToNull(a.getValue("description"))));
+        }
+
         private static CashTransactionType cashType(String type) {
             switch (type) {
                 case "Dividends":
@@ -411,7 +455,7 @@ public final class IbkrXmlParser {
 
         ParsedStatement result() {
             return new ParsedStatement(fromDate, toDate, new ArrayList<>(instruments.values()), trades, cash,
-                    errors, skipped);
+                    actions, errors, skipped);
         }
     }
 

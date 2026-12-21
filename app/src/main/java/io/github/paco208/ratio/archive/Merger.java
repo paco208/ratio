@@ -7,6 +7,7 @@ import java.util.Map;
 
 import io.github.paco208.ratio.model.Archive;
 import io.github.paco208.ratio.model.CashTransaction;
+import io.github.paco208.ratio.model.CorporateAction;
 import io.github.paco208.ratio.model.ImportedStatement;
 import io.github.paco208.ratio.model.Instrument;
 import io.github.paco208.ratio.model.Trade;
@@ -14,7 +15,7 @@ import io.github.paco208.ratio.parser.ParsedStatement;
 
 /**
  * Adds only new records to the archive: trades by ibTradeId, cash transactions by ibTransactionId,
- * instruments by conid. A record that is already archived is never changed; if its data differs,
+ * corporate actions by their id, instruments by conid. A record that is already archived is never changed; if its data differs,
  * that is reported as a conflict.
  */
 public final class Merger {
@@ -72,6 +73,23 @@ public final class Merger {
             }
         }
 
+        Map<String, CorporateAction> actions = new LinkedHashMap<>();
+        for (CorporateAction a : archive.getCorporateActions()) {
+            actions.put(a.getIbActionId(), a);
+        }
+        List<CorporateAction> addedActions = new ArrayList<>();
+        for (CorporateAction a : parsed.getCorporateActions()) {
+            if (!actions.containsKey(a.getIbActionId())) {
+                actions.put(a.getIbActionId(), a);
+                addedActions.add(a);
+            }
+        }
+        List<CorporateAction> sortedActions = new ArrayList<>(actions.values());
+        sortedActions.sort((a, b) -> {
+            int byDate = a.getDate().compareTo(b.getDate());
+            return byDate != 0 ? byDate : a.getIbActionId().compareTo(b.getIbActionId());
+        });
+
         List<Trade> sortedTrades = new ArrayList<>(trades.values());
         sortedTrades.sort((a, b) -> {
             int byTime = a.getDateTime().compareTo(b.getDateTime());
@@ -86,7 +104,8 @@ public final class Merger {
         statements.add(statement);
 
         Archive merged = new Archive(Archive.CURRENT_FORMAT_VERSION, new ArrayList<>(instruments.values()),
-                sortedTrades, sortedCash, statements);
-        return new MergeResult(merged, addedTrades, duplicateTrades, addedCash, duplicateCash, conflicts);
+                sortedTrades, sortedCash, sortedActions, statements);
+        return new MergeResult(merged, addedTrades, duplicateTrades, addedCash, duplicateCash, addedActions,
+                conflicts);
     }
 }

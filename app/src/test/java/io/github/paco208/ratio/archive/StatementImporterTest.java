@@ -177,6 +177,24 @@ public class StatementImporterTest {
     }
 
     @Test
+    public void newSplitIsLoggedOnce() throws IOException {
+        String action = "<CorporateActions><CorporateAction assetCategory=\"STK\" symbol=\"AAPL\" conid=\"265598\""
+                + " type=\"FS\" dateTime=\"20250610;202500\" transactionID=\"77\" /></CorporateActions>";
+        byte[] xml = new String(statement("EUR", trade("1", ""), ""), StandardCharsets.UTF_8)
+                .replace("</FlexStatement>", action + "</FlexStatement>").getBytes(StandardCharsets.UTF_8);
+        byte[] again = (new String(xml, StandardCharsets.UTF_8) + " ").getBytes(StandardCharsets.UTF_8);
+
+        importer.importStatement(xml, "split.xml");
+        importer.importStatement(again, "split2.xml");
+
+        assertEquals(1, store.load().getCorporateActions().size());
+        List<String> log = errorLog.readLines();
+        assertEquals(1, log.size());
+        assertTrue(log.get(0), log.get(0).endsWith(
+                "\tsplit.xml\t\tZaznana delitev delnic AAPL dne 2025-06-10; loti za ta instrument se ne računajo"));
+    }
+
+    @Test
     public void emptyFileFailsAndChangesNothing() throws IOException {
         ImportResult r = importer.importStatement(new byte[0], "prazna.xml");
 

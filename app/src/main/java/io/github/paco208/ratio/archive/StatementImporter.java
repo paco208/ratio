@@ -12,7 +12,10 @@ import java.util.Objects;
 
 import io.github.paco208.ratio.log.ErrorLog;
 import io.github.paco208.ratio.model.Archive;
+import io.github.paco208.ratio.model.CorporateAction;
+import io.github.paco208.ratio.model.CorporateActionType;
 import io.github.paco208.ratio.model.ImportedStatement;
+import io.github.paco208.ratio.model.Instrument;
 import io.github.paco208.ratio.parser.IbkrXmlParser;
 import io.github.paco208.ratio.parser.ParsedStatement;
 import io.github.paco208.ratio.parser.RowError;
@@ -68,6 +71,9 @@ public final class StatementImporter {
         for (String conflict : merged.getConflicts()) {
             errorLog.log(fileName, null, conflict);
         }
+        for (CorporateAction split : merged.getAddedCorporateActions()) {
+            errorLog.log(fileName, null, splitMessage(split, merged.getArchive()));
+        }
 
         Path copy = paths.statementsDir().resolve(hash);
         if (!Files.exists(copy)) {
@@ -79,6 +85,18 @@ public final class StatementImporter {
                 merged.getDuplicateTrades(), merged.getAddedCashTransactions(),
                 merged.getDuplicateCashTransactions(), parsed.getSkippedRows(),
                 parsed.getErrors().size() + merged.getConflicts().size(), null);
+    }
+
+    private static String splitMessage(CorporateAction split, Archive archive) {
+        String name = split.getConid();
+        for (Instrument i : archive.getInstruments()) {
+            if (i.getConid().equals(split.getConid()) && i.getSymbol() != null) {
+                name = i.getSymbol();
+            }
+        }
+        String kind = split.getType() == CorporateActionType.REVERSE_SPLIT ? "obratna delitev" : "delitev";
+        return "Zaznana " + kind + " delnic " + name + " dne " + split.getDate()
+                + "; loti za ta instrument se ne računajo";
     }
 
     private static ParsedStatement parse(byte[] content) throws StatementFormatException {

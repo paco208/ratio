@@ -12,6 +12,7 @@ import java.util.Objects;
 
 import io.github.paco208.ratio.model.Archive;
 import io.github.paco208.ratio.model.CashTransaction;
+import io.github.paco208.ratio.model.CorporateAction;
 import io.github.paco208.ratio.model.ImportedStatement;
 import io.github.paco208.ratio.model.Instrument;
 import io.github.paco208.ratio.model.Trade;
@@ -102,6 +103,10 @@ public final class ArchiveStore {
             require(c != null && c.getIbTransactionId() != null && c.getDate() != null && c.getType() != null
                     && c.getAmount() != null && c.getCurrency() != null && c.getFxRateToEur() != null,
                     "cash transaction", file);
+        }
+        for (CorporateAction a : archive.getCorporateActions()) {
+            require(a != null && a.getIbActionId() != null && a.getDate() != null && a.getConid() != null
+                    && a.getType() != null, "corporate action", file);
         }
         for (ImportedStatement s : archive.getStatements()) {
             require(s != null && s.getSha256() != null && s.getImportedAt() != null, "statement", file);
