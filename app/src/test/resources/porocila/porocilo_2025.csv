@@ -1,0 +1,15 @@
+Ratio: letno poročilo 2025
+Davčni izračuni so pripomoček, preveri jih glede na navodila FURS.
+
+Posli
+Datum;Čas;Simbol;ISIN;Vrsta;Količina;Cena;Valuta;Provizija;Tečaj v EUR;Vrednost v EUR;Provizija v EUR;ID posla
+2025-01-10;09:30:15;VWCE;IE00BK5BQT80;nakup;10;125,4;EUR;-1,25;1;1254,00;-1,25;900000201
+2025-03-03;20:10:05;MSFT;US5949181045;prodaja;-4;430;USD;-1,01;0,961;1652,92;-0,97;900000202
+
+Zaprti loti (FIFO)
+Simbol;ISIN;Datum nakupa;Datum prodaje;Količina;Nabavna vrednost v EUR;Prodajna vrednost v EUR;Dobiček/izguba v EUR;Dni imetništva;Davčna stopnja %;ID nakupa;ID prodaje
+MSFT;US5949181045;2024-05-10;2025-03-03;4;1490,53;1651,95;161,42;297;25;900000105;900000202
+Skupaj;;;;;1490,53;1651,95;161,42
+
+Dividende, obresti in tuji davek
+Datum;Simbol;ISIN;Vrsta;Znesek;Valuta;Tečaj v EUR;Znesek v EUR;Opis;ID transakcije

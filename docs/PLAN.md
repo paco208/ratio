@@ -30,6 +30,7 @@ Status: ✅ odločeno · ❓ odprto (vprašaj Jakoba, preden začneš fazo, ki j
 | 17 | Zaznavanje delitev | ✅ Flex sekcija CorporateActions, vrsti `FS` in `RS`; delitev se shrani v arhiv, ob prvem uvozu zapiše v dnevnik, FIFO za ta instrument ne računa lotov | 4 |
 | 18 | Prodaja brez kritja (več, kot je v lotih) | ✅ instrument je blokiran s sporočilom o težavi, loti zanj se ne prikažejo; drugi instrumenti se računajo normalno | 4 |
 | 19 | Flex CSV: imena stolpcev in sekcije | ✅ stolpci se ujemajo z imeni XML atributov ne glede na velike črke in ločila (CurrencyPrimary = currency, AssetClass = assetCategory); sekcije po kodi (ACCT, SECU, TRNT, CTRN, CORP) ali po imenu v vrstici BOS; Activity Statement CSV se zavrne s pojasnilom. Kode preveri na pravem izvozu | 3 |
+| 20 | Oblika poročil | ✅ letno poročilo je ena CSV datoteka `porocila/porocilo_{leto}.csv` za Excel v slovenskih nastavitvah (UTF-8 z BOM, ločilo `;`, decimalna vejica, datumi ISO), s sekcijami Opozorila, Posli, Zaprti loti, Dividende/obresti/tuji davek; zneski v EUR zaokroženi na cent (HALF_UP), vsote so vsote zaokroženih vrstic. HTML `porocila/odprti_loti_{datum}.html` razvrsti lote po dnevih do nižje stopnje | 5 |
 
 ## Arhitektura
 

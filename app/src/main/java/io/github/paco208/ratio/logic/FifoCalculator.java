@@ -110,7 +110,7 @@ public final class FifoCalculator {
             proceedsLeft = proceedsLeft.subtract(proceeds);
 
             Lot snapshot = lot.toLot();
-            closures.add(new LotClosure(snapshot, sale, quantity, proceeds.subtract(cost),
+            closures.add(new LotClosure(snapshot, sale, quantity, cost, proceeds,
                     HoldingPeriod.days(lot.buy.getDateTime().toLocalDate(), sale.getDateTime().toLocalDate())));
             if (lot.remainingQuantity.signum() == 0) {
                 open.remove(0);
