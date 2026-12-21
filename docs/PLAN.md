@@ -29,6 +29,7 @@ Status: ✅ odločeno · ❓ odprto (vprašaj Jakoba, preden začneš fazo, ki j
 | 16 | Meja davčnega razreda („po dopolnjenih 5 letih“) | ✅ nižja stopnja velja od dneva **po** obletnici nakupa (nakup 10. 3. 2020, prodaja 10. 3. 2025 = še 25 %, 11. 3. 2025 = 20 %); nakup 29. 2. ima obletnico 28. 2. Previdnejša razlaga; preveri pri FURS | 4 |
 | 17 | Zaznavanje delitev | ✅ Flex sekcija CorporateActions, vrsti `FS` in `RS`; delitev se shrani v arhiv, ob prvem uvozu zapiše v dnevnik, FIFO za ta instrument ne računa lotov | 4 |
 | 18 | Prodaja brez kritja (več, kot je v lotih) | ✅ instrument je blokiran s sporočilom o težavi, loti zanj se ne prikažejo; drugi instrumenti se računajo normalno | 4 |
+| 19 | Flex CSV: imena stolpcev in sekcije | ✅ stolpci se ujemajo z imeni XML atributov ne glede na velike črke in ločila (CurrencyPrimary = currency, AssetClass = assetCategory); sekcije po kodi (ACCT, SECU, TRNT, CTRN, CORP) ali po imenu v vrstici BOS; Activity Statement CSV se zavrne s pojasnilom. Kode preveri na pravem izvozu | 3 |
 
 ## Arhitektura
 

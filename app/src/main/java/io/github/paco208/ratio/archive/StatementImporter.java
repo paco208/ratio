@@ -16,6 +16,7 @@ import io.github.paco208.ratio.model.CorporateAction;
 import io.github.paco208.ratio.model.CorporateActionType;
 import io.github.paco208.ratio.model.ImportedStatement;
 import io.github.paco208.ratio.model.Instrument;
+import io.github.paco208.ratio.parser.IbkrCsvParser;
 import io.github.paco208.ratio.parser.IbkrXmlParser;
 import io.github.paco208.ratio.parser.ParsedStatement;
 import io.github.paco208.ratio.parser.RowError;
@@ -100,13 +101,13 @@ public final class StatementImporter {
     }
 
     private static ParsedStatement parse(byte[] content) throws StatementFormatException {
-        if (looksLikeXml(content)) {
-            return new IbkrXmlParser().parse(content);
-        }
         if (isBlank(content)) {
             throw new StatementFormatException("Datoteka je prazna");
         }
-        throw new StatementFormatException("Neznana oblika datoteke; Ratio zaenkrat bere samo Flex Query XML");
+        if (looksLikeXml(content)) {
+            return new IbkrXmlParser().parse(content);
+        }
+        return new IbkrCsvParser().parse(content);
     }
 
     private static boolean looksLikeXml(byte[] content) {

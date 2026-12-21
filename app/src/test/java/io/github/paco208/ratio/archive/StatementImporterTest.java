@@ -206,12 +206,25 @@ public class StatementImporterTest {
     }
 
     @Test
-    public void unknownFormatFails() throws IOException {
-        ImportResult r = importer.importStatement("Statement,Header,Field Name".getBytes(StandardCharsets.UTF_8),
-                "izpisek.csv");
+    public void activityStatementFails() throws IOException {
+        ImportResult r = importer.importStatement(FlexXml.resource("activity_2024.csv"), "izpisek.csv");
 
         assertEquals(ImportResult.Status.FAILED, r.getStatus());
+        assertTrue(r.getFailureReason().startsWith("To je Activity Statement CSV"));
         assertFalse(Files.exists(paths.archiveFile()));
+    }
+
+    @Test
+    public void csvAndXmlOfSameStatementGiveSameArchive() throws IOException {
+        importer.importStatement(FlexXml.resource("flex_2024.csv"), "flex_2024.csv");
+
+        ImportResult r = importer.importStatement(FlexXml.resource("flex_2024.xml"), "flex_2024.xml");
+
+        assertEquals(ImportResult.Status.IMPORTED, r.getStatus());
+        assertEquals(0, r.getAddedTrades());
+        assertEquals(6, r.getDuplicateTrades());
+        assertEquals(5, r.getDuplicateCashTransactions());
+        assertEquals(0, r.getErrors());
     }
 
     @Test
